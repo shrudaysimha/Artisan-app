@@ -30,6 +30,9 @@ async def init_db():
                 regional_style TEXT DEFAULT '',
                 description TEXT DEFAULT '',
                 craft_story TEXT DEFAULT '',
+                english_title TEXT DEFAULT '',
+                english_description TEXT DEFAULT '',
+                english_craft_story TEXT DEFAULT '',
                 materials TEXT DEFAULT '[]',
                 workmanship_level INTEGER DEFAULT 3,
                 final_price REAL DEFAULT 0.0,
@@ -331,16 +334,20 @@ async def save_catalog_item(item_data: dict) -> int:
         cursor = await db.execute(
             """INSERT INTO catalog_items
                (title, craft_type, regional_style, description, craft_story,
+                english_title, english_description, english_craft_story,
                 materials, workmanship_level, final_price, wholesale_floor,
                 retail_recommended, premium_ceiling, pricing_breakdown,
                 bullet_points, tags, full_view_path, detail_view_path, language)
-               VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)""",
+               VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)""",
             (
                 item_data.get("title", ""),
                 item_data.get("craft_type", ""),
                 item_data.get("regional_style", ""),
                 item_data.get("description", ""),
                 item_data.get("craft_story", ""),
+                item_data.get("english_title", ""),
+                item_data.get("english_description", ""),
+                item_data.get("english_craft_story", ""),
                 _safe_json(item_data.get("materials"), []),
                 int(item_data.get("workmanship_level", 3)),
                 float(item_data.get("final_price", 0.0)),

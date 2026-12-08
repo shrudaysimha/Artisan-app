@@ -85,7 +85,7 @@ export default function VoiceInput({ value, onChange, placeholder }) {
             className={`w-14 h-14 rounded-full flex items-center justify-center transition-all ${
               isRecording 
                 ? "bg-red-500 animate-pulse text-white shadow-lg shadow-red-500/30" 
-                : "bg-artisan-terracotta text-white hover:bg-[#b0553e]"
+                : "bg-artisan-terracotta text-white hover:bg-belikan-primaryHover"
             }`}
             title="Toggle Microphone"
             aria-label="Toggle Voice Recording"

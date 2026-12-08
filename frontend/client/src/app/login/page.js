@@ -111,7 +111,7 @@ export default function LoginPage() {
     phone: "",
     village: "",
     district: "",
-    state: "Uttar Pradesh",
+    state: "Karnataka",
     specialty: "",
     pehchanId: "",
     experience: "",
@@ -154,10 +154,10 @@ export default function LoginPage() {
   const handleSubmit = () => {
     const rawName = form.name.trim() || "Artisan Guest";
     const rawPhone = form.phone.trim() || "9876543210";
-    const rawVillage = form.village.trim() || "Khurja";
-    const rawDistrict = form.district.trim() || "Bulandshahr";
-    const rawState = form.state || "Uttar Pradesh";
-    const rawSpecialty = form.specialty || "Terracotta & Pottery";
+    const rawVillage = form.village.trim() || "Bangalore";
+    const rawDistrict = form.district.trim() || "Bengaluru Urban";
+    const rawState = form.state || "Karnataka";
+    const rawSpecialty = form.specialty || "Woodcraft & Lacquerware";
 
     const initials = rawName
       .split(" ")

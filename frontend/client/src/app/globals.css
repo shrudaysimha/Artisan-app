@@ -5,16 +5,16 @@
 @tailwind utilities;
 
 :root {
-  --belikan-bg: #F9F3F3;
+  --belikan-bg: #FAF5F2;
   --belikan-surface: #FFFFFF;
   --belikan-dark: #110B08;
-  --belikan-primary: #AF5755;
+  --belikan-primary: #9E3E1F;
   --belikan-secondary: #5A4134;
-  --belikan-border: #EAE2E0;
+  --belikan-border: #EAE0DA;
 }
 
 body {
-  background-color: #F9F3F3;
+  background-color: #FAF5F2;
   color: #110B08;
   font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
   -webkit-font-smoothing: antialiased;
@@ -32,18 +32,18 @@ h1, h2, h3, h4, h5, h6 {
   height: 6px;
 }
 ::-webkit-scrollbar-track {
-  background: #F9F3F3;
+  background: #FAF5F2;
 }
 ::-webkit-scrollbar-thumb {
-  background: #DBA4A4;
+  background: #D9A791;
   border-radius: 9999px;
 }
 ::-webkit-scrollbar-thumb:hover {
-  background: #AF5755;
+  background: #9E3E1F;
 }
 
 ::selection {
-  background-color: #AF5755;
+  background-color: #9E3E1F;
   color: #FFFFFF;
 }
 
@@ -51,15 +51,15 @@ h1, h2, h3, h4, h5, h6 {
 @keyframes pulse-ring {
   0% {
     transform: scale(0.95);
-    box-shadow: 0 0 0 0 rgba(175, 87, 85, 0.7);
+    box-shadow: 0 0 0 0 rgba(158, 62, 31, 0.7);
   }
   70% {
     transform: scale(1);
-    box-shadow: 0 0 0 15px rgba(175, 87, 85, 0);
+    box-shadow: 0 0 0 15px rgba(158, 62, 31, 0);
   }
   100% {
     transform: scale(0.95);
-    box-shadow: 0 0 0 0 rgba(175, 87, 85, 0);
+    box-shadow: 0 0 0 0 rgba(158, 62, 31, 0);
   }
 }
 

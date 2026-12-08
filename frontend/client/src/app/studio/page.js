@@ -163,7 +163,7 @@ export default function StudioPage() {
     }
   }, [currentLang, lang]);
 
-  const [selectedState, setSelectedState] = useState(user?.state || "Uttar Pradesh");
+  const [selectedState, setSelectedState] = useState(user?.state || "Karnataka");
 
   useEffect(() => {
     if (user?.state) {
@@ -191,6 +191,14 @@ export default function StudioPage() {
     return "Telangana";
   };
 
+  const INDIAN_STATES_LIST = [
+    "Andhra Pradesh","Arunachal Pradesh","Assam","Bihar","Chhattisgarh","Goa","Gujarat",
+    "Haryana","Himachal Pradesh","Jharkhand","Karnataka","Kerala","Madhya Pradesh",
+    "Maharashtra","Manipur","Meghalaya","Mizoram","Nagaland","Odisha","Punjab",
+    "Rajasthan","Sikkim","Tamil Nadu","Telangana","Tripura","Uttar Pradesh",
+    "Uttarakhand","West Bengal","Delhi","Jammu and Kashmir","Ladakh",
+  ];
+
   const detectLocationByGps = () => {
     if (typeof window !== "undefined" && navigator.geolocation) {
       setGpsLoading(true);
@@ -206,7 +214,16 @@ export default function StudioPage() {
             if (resp.ok) {
               const data = await resp.json();
               if (data.principalSubdivision) {
-                stateName = data.principalSubdivision.replace(" State", "");
+                // Normalize: strip " State" suffix, handle Delhi aliases
+                let raw = data.principalSubdivision
+                  .replace(/ State$/i, "")
+                  .replace(/National Capital Territory of Delhi/i, "Delhi")
+                  .replace(/Jammu & Kashmir/i, "Jammu and Kashmir")
+                  .trim();
+                // Only use if it matches a known state
+                if (INDIAN_STATES_LIST.includes(raw)) {
+                  stateName = raw;
+                }
               }
             }
           } catch (e) {
@@ -216,14 +233,23 @@ export default function StudioPage() {
           setSelectedState(stateName);
           setGpsAccurate(true);
           setGpsLoading(false);
-          toast.success(`📍 GPS Location: ${stateName} auto-detected!`);
+          toast.success(`📍 Location detected: ${stateName}`);
         },
         (error) => {
           console.warn("GPS error:", error);
           setGpsLoading(false);
+          if (error.code === 1) {
+            toast.error("📍 Location permission denied — please select your state manually.");
+          } else if (error.code === 2) {
+            toast.error("📍 Location unavailable — please select your state manually.");
+          } else {
+            toast.error("📍 Location timed out — please select your state manually.");
+          }
         },
-        { enableHighAccuracy: true, timeout: 6000 }
+        { enableHighAccuracy: false, timeout: 8000, maximumAge: 60000 }
       );
+    } else {
+      toast.error("📍 GPS not supported — please select your state manually.");
     }
   };
 
@@ -1463,26 +1489,34 @@ export default function StudioPage() {
               )}
 
               <div className="grid grid-cols-3 gap-2 text-center">
-                <div className="p-3 bg-belikan-bg rounded-2xl border border-belikan-border">
-                  <span className="text-[10px] text-belikan-neutral font-bold uppercase">{t("wholesale_floor", "Wholesale")}</span>
-                  <p className="text-sm font-bold text-belikan-dark mt-0.5">
-                    ₹{Math.round(analysisResult.pricing?.wholesale_floor || editablePrice * 0.7)}
-                  </p>
-                </div>
-
-                <div className="p-3 bg-belikan-softRose rounded-2xl border border-belikan-primary/30">
-                  <span className="text-[10px] text-belikan-primary font-bold uppercase">{t("recommended", "Recommended")}</span>
-                  <p className="text-base font-extrabold text-belikan-primary mt-0.5">
-                    ₹{Math.round(analysisResult.pricing?.retail_recommended || editablePrice)}
-                  </p>
-                </div>
-
-                <div className="p-3 bg-belikan-bg rounded-2xl border border-belikan-border">
-                  <span className="text-[10px] text-belikan-neutral font-bold uppercase">{t("premium_ceiling", "Ceiling")}</span>
-                  <p className="text-sm font-bold text-belikan-dark mt-0.5">
-                    ₹{Math.round(analysisResult.pricing?.premium_ceiling || editablePrice * 1.3)}
-                  </p>
-                </div>
+                {[
+                  { label: t("wholesale_floor", "Wholesale"), value: Math.round(analysisResult.pricing?.wholesale_floor || editablePrice * 0.7), tier: "wholesale", highlight: false },
+                  { label: t("recommended", "Recommended"), value: Math.round(analysisResult.pricing?.retail_recommended || editablePrice), tier: "retail", highlight: true },
+                  { label: t("premium_ceiling", "Ceiling"), value: Math.round(analysisResult.pricing?.premium_ceiling || editablePrice * 1.3), tier: "premium", highlight: false },
+                ].map(({ label, value, tier, highlight }) => {
+                  const isSelected = editablePrice === value;
+                  return (
+                    <button
+                      key={tier}
+                      type="button"
+                      onClick={() => setEditablePrice(value)}
+                      className={`p-3 rounded-2xl border text-center transition-all active:scale-95 cursor-pointer ${
+                        isSelected
+                          ? "bg-belikan-primary/10 border-belikan-primary ring-2 ring-belikan-primary/30"
+                          : highlight
+                          ? "bg-belikan-softRose border-belikan-primary/30 hover:border-belikan-primary/60"
+                          : "bg-belikan-bg border-belikan-border hover:border-belikan-primary/40"
+                      }`}
+                    >
+                      <span className={`text-[10px] font-bold uppercase block ${isSelected || highlight ? "text-belikan-primary" : "text-belikan-neutral"}`}>
+                        {label}{isSelected ? " ✓" : ""}
+                      </span>
+                      <p className={`text-sm font-extrabold mt-0.5 ${isSelected || highlight ? "text-belikan-primary" : "text-belikan-dark"}`}>
+                        ₹{value}
+                      </p>
+                    </button>
+                  );
+                })}
               </div>
 
               {/* Editable Price & Stock Fields */}

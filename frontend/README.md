@@ -1,5 +1,3 @@
-Full Video on YouTube [CodeCraftMERN](https://youtu.be/0A_tPdRdkDw)
-
 # Canim eCommerce
 
 > Discover a seamless shopping experience at our e-commerce haven. Browse an extensive selection of products from top brands, enjoy secure transactions, and relish swift deliveries. Elevate your online shopping journey with user-friendly navigation and exclusive deals. Shop effortlessly, anytime, anywhere, and redefine convenience with our digital marketplace.
@@ -148,7 +146,7 @@ STRIPE_SECRET_KEY="YOUR_STRIPE_SECRET_KEY"
 - Developer: [Hasibul Islam](https://bento.me/devhasibulislam)
 - Designer: [Sadia Khanum](https://www.facebook.com/devsadiakhan) `dedicate to`
 
-# `find it useful` then `buy me a coffee` 😜😜😜
+# `find it useful` then `buy me a coffee`
 
 <a href="https://www.buymeacoffee.com/devhasibulislam" target="_blank">
     <img src="./buy-me-a-coffee.png" alt="devhasibulislam - buy me a coffee" alt="linkedin logo" style="max-widh: 100%; border-radius: 10px;"  />
